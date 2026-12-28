@@ -38,7 +38,7 @@ npm run start
 
 - `src/lib/portfolio.ts`: profile URLs, email, resume URL, project summaries, and suggested skill groups. Missing profile values are `null`; the interface shows honest placeholders rather than dead or invented profile links.
 - `src/components/portfolio.tsx`: personal introduction, education, internships, and certifications. These are explicitly marked as pending. Suggested skills must be confirmed before being presented as actual proficiency.
-- `public/resume-template.txt`: a clearly marked resume template. Add an actual resume, for example `public/resume.pdf`, then set `profile.resume` to `/resume.pdf`.
+- `public/resume.pdf`: the supplied resume, linked by the homepage Download Resume and View Resume buttons, the header, and the resume section. The original `public/Paluvadi_Ram_Sai_Jeevan_.pdf` is preserved. The old text template is retained but is no longer linked.
 - `src/components/project-art.tsx`: illustrative project concepts. They are not screenshots of completed applications or reported results.
 - `src/app/globals.css`: layout, typography, colors, and responsive styles. Tailwind is installed through the PostCSS integration and can be used alongside these component styles.
 

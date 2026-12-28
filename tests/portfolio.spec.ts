@@ -92,14 +92,31 @@ test("copies a contact draft without claiming it was sent", async ({
   );
 });
 
-test("downloads an explicitly labeled resume placeholder", async ({ page }) => {
+test("downloads and views the actual resume PDF", async ({ page }) => {
   await page.goto("/");
+  const resumeLinks = page.locator('a[href="/resume.pdf"]');
+  await expect(resumeLinks).toHaveCount(5);
+  await expect(page.locator('a[href="/resume-template.txt"]')).toHaveCount(0);
   const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download resume template" }).click();
+  await page
+    .locator("#home")
+    .getByRole("link", { name: "Download Resume", exact: true })
+    .click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("resume-template.txt");
-  const response = await page.request.get("/resume-template.txt");
-  expect(await response.text()).toContain("NOT A COMPLETED RESUME");
+  expect(download.suggestedFilename()).toBe(
+    "Paluvadi-Ram-Sai-Jeevan-Resume.pdf",
+  );
+  const response = await page.request.get("/resume.pdf");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  const viewLink = page.locator("#home").getByRole("link", {
+    name: "View Resume (opens PDF in a new tab)",
+    exact: true,
+  });
+  await expect(viewLink).toHaveAttribute("target", "_blank");
+  await expect(viewLink).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(viewLink).not.toHaveAttribute("download");
 });
 
 test("supports reduced motion and accessible content", async ({ page }) => {

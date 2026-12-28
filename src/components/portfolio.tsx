@@ -346,7 +346,12 @@ export function Portfolio() {
               </a>
             ))}
           </nav>
-          <a className="header-resume" href="#resume">
+          <a
+            className="header-resume"
+            href={profile.resume}
+            download="Paluvadi-Ram-Sai-Jeevan-Resume.pdf"
+            aria-label="Download Resume PDF"
+          >
             <Download size={15} /> Resume
           </a>
           <button
@@ -393,6 +398,24 @@ export function Portfolio() {
               </a>
               <a href="#contact" className="button button-secondary">
                 Let’s connect <ArrowRight size={17} />
+              </a>
+            </div>
+            <div className="hero-actions resume-hero-actions">
+              <a
+                href={profile.resume}
+                className="button button-secondary"
+                download="Paluvadi-Ram-Sai-Jeevan-Resume.pdf"
+              >
+                Download Resume <Download size={17} />
+              </a>
+              <a
+                href={profile.resume}
+                className="button button-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Resume (opens PDF in a new tab)"
+              >
+                View Resume <ArrowUpRight size={17} />
               </a>
             </div>
             <div className="hero-socials">
@@ -729,19 +752,27 @@ export function Portfolio() {
               <span className="eyebrow">THE BIGGER PICTURE</span>
               <h2 id="resume-title">My story, in one document.</h2>
               <p>
-                {profile.resume
-                  ? "Download my resume for a closer look at my background and work."
-                  : "The complete resume is coming soon. A clearly labeled template is available below."}
+                Download my resume for a closer look at my background and work.
               </p>
             </div>
-            <a
-              className="button button-secondary"
-              href={profile.resume ?? "/resume-template.txt"}
-              download
-            >
-              {profile.resume ? "Download resume" : "Download resume template"}
-              <Download size={17} />
-            </a>
+            <div className="resume-actions">
+              <a
+                className="button button-secondary"
+                href={profile.resume}
+                download="Paluvadi-Ram-Sai-Jeevan-Resume.pdf"
+              >
+                Download Resume <Download size={17} />
+              </a>
+              <a
+                className="button button-secondary"
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Resume (opens PDF in a new tab)"
+              >
+                View Resume <ArrowUpRight size={17} />
+              </a>
+            </div>
           </div>
         </section>
 
