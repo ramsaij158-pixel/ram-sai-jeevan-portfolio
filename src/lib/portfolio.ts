@@ -4,8 +4,8 @@ export const profile = {
   shortName: "Ram Sai Jeevan",
   field: "AI & Data Science",
   email: null as string | null,
-  github: null as string | null,
-  linkedin: null as string | null,
+  github: "https://github.com/ramsaij158-pixel",
+  linkedin: "https://www.linkedin.com/in/ram-sai-jeevan-447753332/",
   resume: "/resume.pdf",
 };
 

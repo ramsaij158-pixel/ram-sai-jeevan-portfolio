@@ -837,6 +837,10 @@ export function Portfolio() {
               <a href="#internships">Internships</a>
               <a href="#certifications">Certifications</a>
             </div>
+            <div>
+              <SocialLink kind="github" compact />
+              <SocialLink kind="linkedin" compact />
+            </div>
             <span>
               CRAFTED WITH INTENTION <span className="footer-spark">✦</span>
             </span>
